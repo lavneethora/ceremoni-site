@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy | Ceremoni</title>
+<meta name="description" content="How Ceremoni handles data: what this website collects, what the ceremony service collects, which services process it, and how to ask for deletion.">
+<link rel="canonical" href="https://ceremoni.tech/privacy/">
+<meta property="og:site_name" content="Ceremoni">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Privacy | Ceremoni">
+<meta property="og:description" content="How Ceremoni handles data: what this website collects, what the ceremony service collects, which services process it, and how to ask for deletion.">
+<meta property="og:url" content="https://ceremoni.tech/privacy/">
+<meta property="og:image" content="https://ceremoni.tech/assets/og-image.png">
+<meta property="og:image:alt" content="Ceremoni: every name deserves to be said right">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css?v=c945bc7e">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="/" aria-label="Ceremoni home">ceremoni</a>
+    <nav aria-label="Primary">
+      <ul class="nav-list">
+        <li><a class="nav-link" href="/#how">How it works</a></li>
+        <li><a class="nav-link" href="/#why">Why Ceremoni</a></li>
+        <li><a class="nav-link" href="/admin" data-event="login">Log in</a></li>
+        <li><a class="btn btn--primary btn--small" href="/demo/" data-event="demo-cta">Request a demo</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main"><div class="wrap narrow prose">
+<h1 class="h-display">Privacy</h1>
+<p class="updated">Last updated: December 2026</p>
+
+<p>This page describes, in plain language, what data Ceremoni handles and where it goes. It is written from how the service works today. If something here changes, this page will change too.</p>
+
+<h2>Who this is about</h2>
+<p>Two groups of people are covered:</p>
+<ul>
+<li><strong>Visitors to this website.</strong> Anyone reading the pages at ceremoni.tech.</li>
+<li><strong>People whose names and recordings pass through a ceremony.</strong> Students who check in at a graduation ceremony that uses Ceremoni, and the staff who run it.</li>
+</ul>
+
+<h2>What this website collects</h2>
+<p>Nothing. The public pages of this website set no cookies, use no analytics and load no third-party scripts, fonts or images.</p>
+<p>If a demo request form is added in future, it will collect only the name and email address that a visitor types into it, and this page will be updated to say so.</p>
+<p>You can write to us at <a href="mailto:CONTACT_EMAIL">CONTACT_EMAIL</a>. If you do, we will see your email address and whatever you choose to tell us.</p>
+
+<h2>What the ceremony service collects, and why</h2>
+<p>At check-in, a student fills in a form on their phone. The form collects:</p>
+<ul>
+<li>their name;</li>
+<li>their email address;</li>
+<li>their R number or student ID;</li>
+<li>their college and major;</li>
+<li>a voice recording of themselves saying their name.</li>
+</ul>
+<p>The honors level read out at the ceremony is supplied by the institution, not typed by the student.</p>
+<p>This data is used for one purpose: to prepare the announcement of that student's name at their ceremony. The recording is used to work out how the name is pronounced. The other details are used to match the student to a printed card and to read out their major and honors level.</p>
+<p>Ceremoni does not sell this data.</p>
+
+<h2>Where the data goes</h2>
+<p>Running the service means passing data through the following services. Each does one job.</p>
+<ul>
+<li><strong>Microsoft Forms and OneDrive.</strong> Microsoft Forms receives the student's answers and recording. The files are stored in the organizer's Microsoft OneDrive.</li>
+<li><strong>Supabase.</strong> The Ceremoni server downloads the submissions and stores the audio files and database records in Supabase (file storage and a Postgres database).</li>
+<li><strong>OpenAI.</strong> The recording is sent to OpenAI so that it can be listened to and written down as phonetics. This is how the pronunciation is worked out.</li>
+<li><strong>Azure Speech.</strong> Microsoft Azure Speech turns the pronunciation, major and honors level into the spoken announcement audio.</li>
+<li><strong>Render.</strong> The Ceremoni server runs on Render, which hosts it.</li>
+</ul>
+<p>Each of these services has its own terms and privacy policy, which apply to the data it handles.</p>
+
+<h2>Who can see it</h2>
+<p>Staff of the institution who have been given access to Ceremoni can see the records for their ceremony after they sign in. Staff sign in with a Microsoft account or with a username and password. A reader account, used on the stage machine, can play announcements and cannot do anything else.</p>
+<p>The person who operates Ceremoni can also reach the stored data, because running the service requires it.</p>
+
+<h2>How long it is kept</h2>
+<p>The service does not delete ceremony data automatically. How long data is kept is set per institution, and the period is RETENTION_PERIOD. Until that period ends, or until deletion is requested, the data stays in the services listed above.</p>
+<p>To have data deleted, write to <a href="mailto:CONTACT_EMAIL">CONTACT_EMAIL</a>. Say which ceremony and which student the request is about, so that the right records can be found.</p>
+
+<h2>Who decides how the data is used</h2>
+<p>The party that decides why and how students' data is used, and so is responsible for it, is: DATA_CONTROLLER.</p>
+
+<h2>Your choices and how to contact us</h2>
+<ul>
+<li>A student whose name is read from a card can ask to have their recording and details removed after the ceremony.</li>
+<li>A student with no recording still gets a printed card for a human announcer to read.</li>
+<li>For questions, corrections or deletion requests, write to <a href="mailto:CONTACT_EMAIL">CONTACT_EMAIL</a>.</li>
+</ul>
+</div></main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <a class="brand" href="/">ceremoni</a>
+      <p class="fineprint">Every name deserves to be said right.</p>
+    </div>
+    <nav aria-label="Footer">
+      <ul class="footer-links">
+        <li><a href="/demo/">Request a demo</a></li>
+        <li><a href="/admin" data-event="login">Log in</a></li>
+        <li><a href="/privacy/">Privacy</a></li>
+        <li><a href="/terms/">Terms</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="wrap"><p class="fineprint">&copy; 2026 Ceremoni. All rights reserved.</p></div>
+</footer>
+</body>
+</html>
