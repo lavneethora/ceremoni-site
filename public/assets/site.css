@@ -191,12 +191,20 @@ section[id] { scroll-margin-top: 8px; }
 
 /* ---- Why ---- */
 .why-grid { display: grid; gap: 16px; }
+#why .h-section { margin-bottom: 12px; }
+#why .lede { max-width: 620px; margin: 0 0 40px; }
+/* Informational cards: quiet at rest, never clickable-looking (no pointer cursor, no link) */
 .card {
   padding: 28px; background: var(--card); border: 1px solid var(--line);
-  border-radius: var(--r-lg); box-shadow: var(--shadow-card);
+  border-radius: var(--r-lg); box-shadow: none; text-align: left;
 }
-.card__title { margin: 0 0 8px; font-size: 18px; font-weight: 600; line-height: 1.3; letter-spacing: -.01em; }
+.card__icon { display: block; margin-bottom: 20px; color: var(--accent); line-height: 0; }
+.card__icon svg { display: block; width: 28px; height: 28px; }
+.card__title { margin: 0 0 8px; font-size: 18px; font-weight: 700; line-height: 1.3; letter-spacing: -.01em; }
 .card__text { margin: 0; }
+@media (hover: hover) {
+  .card:hover { border-color: var(--ring); box-shadow: 0 2px 12px rgba(0, 0, 0, .05); }
+}
 
 /* ---- CTA band ---- */
 .cta-band {
@@ -270,7 +278,7 @@ section[id] { scroll-margin-top: 8px; }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
   .btn, .card, .step, .nav-link, .footer-links a {
-    transition: transform .15s ease-out, filter .15s ease-out, background-color .15s ease-out, box-shadow .2s ease-out;
+    transition: transform .15s ease-out, filter .15s ease-out, background-color .15s ease-out, border-color .18s ease-out, box-shadow .2s ease-out;
   }
   .btn:hover { transform: translateY(-1px); }
   .btn:active { transform: translateY(0); }
