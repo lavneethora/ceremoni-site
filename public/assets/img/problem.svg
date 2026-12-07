@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+<title>Messy respelled name notes on the left, one clean name card on the right</title>
+<g fill="none" stroke="#262626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<g transform="rotate(-3 170 200)"><path d="M58 70L120 54L178 72L240 50L292 80L280 150L298 214L276 282L292 338L220 322L160 344L100 322L46 340L62 270L40 200L64 140Z" fill="#FFFDFA"/><path d="M120 54L136 120L110 172M240 50L224 112M160 344L176 282L150 240M298 214L242 228M46 340L98 300" stroke-width="1.5" opacity=".35"/><g stroke="none" fill="#262626" font-size="16" font-weight="500"><text x="84" y="118">Pree-uh Shaw</text><text x="84" y="160">Al-eks Riv-ER-a</text><text x="84" y="202">Dee-ah Oh-ko-yo</text><text x="84" y="244">Sa-RAH Venn-er</text><text x="84" y="286">Jon Pak-ah</text></g><path d="M80 154Q150 146 232 156M82 197Q150 193 210 199" stroke="#B4472B" stroke-width="2.5"/></g>
+<g stroke="none" fill="#B4472B" font-weight="700"><text x="258" y="104" font-size="58" transform="rotate(10 270 90)">?</text><text x="44" y="372" font-size="36" transform="rotate(-12 50 360)">?</text><text x="236" y="318" font-size="30" transform="rotate(8 240 310)">?</text></g>
+<path d="M332 50V350" stroke="#C9C7C4" stroke-dasharray="2 9"/>
+<rect x="360" y="82" width="250" height="236" rx="22" fill="#FFFFFF"/>
+<text x="384" y="144" font-size="32" font-weight="700" fill="#262626" stroke="none">Priya Shah</text>
+<text x="385" y="172" font-size="15" font-weight="500" fill="#B4472B" stroke="none">PREE-yuh SHAH</text>
+<path d="M384 192H586" stroke="#EEEBE6"/>
+<path stroke="#262626" stroke-width="4" d="M386 249V259M395 243V265M404 237V271M413 245V263M422 232V276M431 239V269M440 230V278"/><path stroke="#C9C7C4" stroke-width="4" d="M449 241V267M458 235V273M467 246V262M476 240V268M485 248V260"/>
+<path fill="#262626" stroke="none" d="M535 214h7v7h-7zM535 221h14v7h-14zM535 228h14v7h-14zM521 235h21v7h-21zM556 235h7v7h-7zM528 242h14v7h-14zM549 242h28v7h-28zM514 249h14v7h-14zM535 249h7v7h-7zM549 249h7v7h-7zM563 249h14v7h-14zM563 256h14v7h-14zM535 263h14v7h-14zM556 263h7v7h-7zM570 263h7v7h-7zM549 270h14v7h-14zM570 270h7v7h-7z"/><rect x="515" y="215" width="19" height="19" rx="3" stroke-width="2"/><rect x="521" y="221" width="7" height="7" fill="#262626" stroke="none"/><rect x="557" y="215" width="19" height="19" rx="3" stroke-width="2"/><rect x="563" y="221" width="7" height="7" fill="#262626" stroke="none"/><rect x="515" y="257" width="19" height="19" rx="3" stroke-width="2"/><rect x="521" y="263" width="7" height="7" fill="#262626" stroke="none"/>
+<circle cx="590" cy="82" r="24" fill="#B4472B"/><path d="M579 82L587 90L601 74" stroke="#FFFFFF" stroke-width="4"/>
+<rect x="384" y="288" width="96" height="10" rx="5" fill="#EEEBE6" stroke="none"/>
+</g>
+</svg>
