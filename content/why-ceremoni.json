@@ -1,0 +1,36 @@
+{
+  "heading": "Built for real ceremonies.",
+  "intro": "Designed around how graduation ceremonies actually work.",
+  "cards": [
+    {
+      "icon": "audio-lines",
+      "title": "Pronunciation, not guesswork",
+      "text": "Pronunciations are based on how students say their own names, rather than relying solely on how their names are spelled."
+    },
+    {
+      "icon": "clock",
+      "title": "Record anytime",
+      "text": "Students can record their names before the ceremony or during check-in. Organizers no longer have to depend on every student submitting a recording in advance."
+    },
+    {
+      "icon": "smartphone",
+      "title": "No app downloads",
+      "text": "Students record directly from their phones. No app to install and no complicated onboarding."
+    },
+    {
+      "icon": "sliders-horizontal",
+      "title": "Personalized announcements",
+      "text": "Customize announcements to include each graduate's name, major and honors level, based on your ceremony's needs."
+    },
+    {
+      "icon": "qr-code",
+      "title": "Seamless stage experience",
+      "text": "Simply scan a graduate's QR code name card to play their personalized announcement as they walk across the stage."
+    },
+    {
+      "icon": "shield-check",
+      "title": "Every graduate accounted for",
+      "text": "Even when a recording is unavailable, a human fallback allows the announcer to announce the graduate. Every student still receives a name card."
+    }
+  ]
+}
