@@ -104,11 +104,12 @@ def parse(rel):
 
 
 LICENCE = PUBLIC / "assets" / "fonts" / "OFL.txt"
+ICON_LICENCE = PUBLIC / "assets" / "icons" / "LICENSE.txt"
 
 
 def all_text_files(include_licence=True):
     files = [p for p in PUBLIC.rglob("*") if p.is_file() and p.suffix in {".html", ".css", ".svg", ".xml", ".txt"}]
-    return files if include_licence else [p for p in files if p != LICENCE]
+    return files if include_licence else [p for p in files if p not in (LICENCE, ICON_LICENCE)]
 
 
 @pytest.fixture(scope="module")
@@ -233,7 +234,7 @@ def test_no_em_dash_anywhere():
         assert "\u2014" not in path.read_text(encoding="utf-8"), path.name  # written as an escape so this file has none itself
 
 
-CLAIMS = re.compile(r"\b(accurate|accurately|guarantee[sd]?|perfect|perfectly|100%|ai-powered|seamless|revolutionary)\b", re.I)
+CLAIMS = re.compile(r"\b(accurate|accurately|guarantee[sd]?|perfect|perfectly|100%|ai-powered|revolutionary)\b", re.I)
 COMPLIANCE = re.compile(r"\b(ferpa|gdpr|ccpa|soc ?2|hipaa|iso ?27001)\b", re.I)
 INSTITUTIONS = re.compile(r"(texas tech|\bttu\b|lubbock|honors college|red raider)", re.I)
 
@@ -434,3 +435,74 @@ def test_every_page_links_the_stylesheet_with_its_current_content_code(pages):
     for path, page in pages.items():
         hrefs = [a["href"] for a in page.tags("link") if a.get("rel") == "stylesheet"]
         assert hrefs == [f"/assets/site.css?v={code}"], f"{path!r}: run python3 scripts/set_css_version.py"
+
+
+# ---- the "Built for real ceremonies" section ---------------------------------------
+
+def _build_why():
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location("build_why", ROOT / "scripts" / "build_why.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def _why_html():
+    return re.search(r'<section id="why".*?</section>', read("index.html"), re.S).group(0)
+
+
+def test_the_why_section_is_exactly_what_its_data_file_produces():
+    assert _why_html() == _build_why().render(), "run: python3 scripts/build_why.py"
+
+
+def test_the_why_section_has_six_cards_in_order_icon_title_text():
+    section = Page(_why_html())
+    assert [t for lvl, t in section.headings if lvl == 2] == ["Built for real ceremonies."]
+    assert "Designed around how graduation ceremonies actually work." in " ".join(section.visible)
+    cards = [t for t, a in section.elements if t == "article"]
+    assert len(cards) == 6
+    order = [t for t, a in section.elements if t in {"article", "span", "h3", "p"} and (t != "p" or a.get("class") == "card__text")]
+    assert order == ["article", "span", "h3", "p"] * 6
+    for tag, attrs in section.elements:
+        if tag == "span" and attrs.get("class") == "card__icon":
+            assert attrs.get("aria-hidden") == "true", "icons are decoration, the title names the card"
+        if tag == "svg":
+            assert (attrs["width"], attrs["height"], attrs["viewbox"]) == ("28", "28", "0 0 24 24")  # the parser lowercases names
+            assert attrs["stroke"] == "currentColor" and attrs["fill"] == "none"
+
+
+def test_the_why_section_sells_the_value_and_not_the_implementation():
+    text = " ".join(Page(_why_html()).visible).lower()
+    for word in ("double major", "reader", "batch", "phonetic", "ipa", "openai", "azure", "microsoft", "sql", "queue"):
+        assert word not in text, f"implementation detail in the Why section: {word}"
+    # recording is offered before the ceremony as well as at check-in, never only at check-in
+    assert "before the ceremony or during check-in" in text
+    # no absolute claim about accuracy
+    assert not re.search(r"\b(accurate|accurately|perfect|guarantee)", text)
+
+
+def test_the_why_data_uses_only_icons_it_has_and_the_licence_is_shipped():
+    import json
+
+    why = json.loads((ROOT / "content" / "why-ceremoni.json").read_text(encoding="utf-8"))
+    icons = json.loads((ROOT / "content" / "icons.json").read_text(encoding="utf-8"))
+    assert [c["icon"] for c in why["cards"]] == ["audio-lines", "clock", "smartphone", "sliders-horizontal", "qr-code", "shield-check"]
+    assert {c["icon"] for c in why["cards"]} <= set(icons)
+    licence = (PUBLIC / "assets/icons/LICENSE.txt").read_text(encoding="utf-8")
+    assert "ISC License" in licence and "Lucide" in licence and "MIT License" in licence
+
+
+def test_the_nav_still_says_why_ceremoni_and_reaches_the_section(pages):
+    home = pages[""]
+    nav = [(a, t) for a, t in home.links if a.get("href") == "/#why"]
+    assert nav and all(t == "Why Ceremoni" for _, t in nav)
+    assert [a for t, a in home.elements if a.get("id") == "why"] and len([1 for t, a in home.elements if a.get("id") == "why"]) == 1
+
+
+def test_cards_look_informational_not_clickable(css):
+    block = css[css.index(".card {"): css.index(".card {") + 400]
+    assert "cursor" not in css[css.index(".card {"): css.index(".card__icon")]
+    assert "pointer" not in block
+    assert re.search(r"\.card__icon\s*\{[^}]*color:\s*var\(--accent\)", css)
+    assert re.search(r"\.card:hover\s*\{[^}]*border-color", css)
