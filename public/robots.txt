@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /audio
+Disallow: /health
+
+Sitemap: https://ceremoni.tech/sitemap.xml
