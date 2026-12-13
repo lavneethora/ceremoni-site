@@ -14,7 +14,7 @@
   }
 
   var typed = part("typed"), cursor = part("cursor"), light = part("light"), feed = part("feed"),
-    reveal = part("reveal"), cut = part("cut"), status = part("status");
+    reveal = part("reveal"), cut = part("cut");
   var name = typed.textContent;
   var qrHeight = Number(reveal.getAttribute("height"));
   var end = 4100;
@@ -38,8 +38,6 @@
     reveal.setAttribute("height", String(qrHeight * progress(time, 2750, 500)));
     cut.setAttribute("transform", "translate(" + (122 + slide * 298).toFixed(1) + " 0)");
     cut.setAttribute("opacity", slide > 0 && slide < 1 ? "1" : "0");
-    status.textContent = time < 1100 ? "TYPING" : time < 2750 ? "PRINTING" :
-      time < 3400 ? "ADDING QR" : time < 4000 ? "CUTTING" : "CARD READY";
   }
 
   function play() {
@@ -58,7 +56,8 @@
   var again = document.createElement("button");
   again.type = "button";
   again.className = "ticket__again";
-  again.textContent = "Print again";
+  again.setAttribute("aria-label", "Print again");
+  again.title = "Print again";
   again.addEventListener("click", play);
   stage.parentNode.appendChild(again);
 
