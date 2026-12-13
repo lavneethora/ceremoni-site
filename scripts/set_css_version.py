@@ -2,7 +2,7 @@
 
     python3 scripts/set_css_version.py
 
-Run it after editing public/assets/site.css, player.js or tape.js. It
+Run it after editing public/assets/site.css, player.js or printer.js. It
 writes a short code taken from each file's contents into the pages, for example
 /assets/site.css?v=1a2b3c4d. A browser treats a new address as a new file, so a
 changed file is always fetched and nobody is left looking at an old copy.
@@ -15,7 +15,7 @@ from pathlib import Path
 
 PUBLIC = Path(__file__).resolve().parent.parent / "public"
 LINK = re.compile(r'href="/assets/site\.css(\?v=[0-9a-f]+)?"')
-SCRIPTS = ("player.js", "tape.js")
+SCRIPTS = ("player.js", "printer.js")
 
 
 def version(name: str = "site.css") -> str:
