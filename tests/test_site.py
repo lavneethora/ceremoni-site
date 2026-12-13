@@ -304,9 +304,9 @@ def test_demo_buttons_and_login_links_keep_their_data_event(pages):
 def test_no_scripts_inline_styles_or_event_handlers(pages):
     for path, page in pages.items():
         for tag, attrs in page.elements:
-            # The exception: the home page loads our own two small scripts
+            # The exception: the home page loads our own small scripts
             if tag == "script" and path == "":
-                ours = ("/assets/player.js?v=", "/assets/printer.js?v=")
+                ours = ("/assets/player.js?v=", "/assets/printer.js?v=", "/assets/voice.js?v=")
                 assert attrs.get("src", "").startswith(ours) and "defer" in attrs, attrs
                 continue
             assert tag not in {"script", "style", "iframe", "form", "object", "embed"}, (path, tag)
@@ -315,11 +315,11 @@ def test_no_scripts_inline_styles_or_event_handlers(pages):
 
 
 def test_the_scripts_are_current_and_keep_to_themselves():
-    """A changed script must change its address, and neither may phone anywhere."""
+    """A changed script must change its address, and none may phone anywhere."""
     text = read("index.html")
     scripts = re.findall(r"<script\b([^>]*)>(.*?)</script>", text, re.S)
-    assert len(scripts) == 2 and not any(body.strip() for _, body in scripts), "two scripts, nothing written in the page"
-    for (attrs, _), name in zip(scripts, ("player.js", "printer.js")):
+    assert len(scripts) == 3 and not any(body.strip() for _, body in scripts), "three scripts, nothing written in the page"
+    for (attrs, _), name in zip(scripts, ("player.js", "printer.js", "voice.js")):
         code = hashlib.sha1((PUBLIC / "assets" / name).read_bytes()).hexdigest()[:8]
         assert f'src="/assets/{name}?v={code}"' in attrs, "run python3 scripts/set_css_version.py"
         source = read(f"assets/{name}")
