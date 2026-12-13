@@ -98,16 +98,14 @@ h3 { font-size: 19px; font-weight: 600; line-height: 1.3; letter-spacing: -.012e
 
 /* ---- Header ---- */
 .site-header { border-bottom: 1px solid var(--rule); }
-.site-header__inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 24px; padding-block: 10px; }
-.site-header nav { flex: 1 1 100%; }
+.site-header__inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; }
 .brand {
   display: inline-flex; align-items: center; min-height: 44px;
   font-size: 22px; font-weight: 600; letter-spacing: -.04em; line-height: 1;
   text-decoration: none; text-transform: lowercase;
 }
-.nav-list { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; padding: 0; list-style: none; }
-.nav-list li:last-child { margin-left: auto; }
-.nav-link { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; text-decoration: none; }
+.nav-list { display: flex; align-items: center; gap: 0 16px; padding: 0; list-style: none; }
+.nav-link { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; white-space: nowrap; text-decoration: none; }
 .nav-link:hover { text-decoration: underline; }
 
 /* ---- Actions ---- */
@@ -255,10 +253,14 @@ h3 { font-size: 19px; font-weight: 600; line-height: 1.3; letter-spacing: -.012e
 .footer-links a { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; text-decoration: none; }
 .footer-links a:hover { text-decoration: underline; }
 
-/* ---- Phones: brand and demo button share the first row ---- */
+/* ---- Phones: one row. The two section links are left out, as both
+   sections are further down the same page ---- */
 @media (max-width: 711px) {
-  .site-header { position: relative; }
-  .nav-list li:last-child { position: absolute; top: 10px; right: var(--gutter); }
+  .nav-list li:nth-child(-n+2) { display: none; }
+}
+@media (max-width: 359px) {
+  .site-header__inner, .nav-list { gap: 10px; }
+  .btn--small { padding: 0 10px; font-size: 14px; }
 }
 
 /* ---- Tablet: keep the headline's presence ---- */
@@ -269,10 +271,8 @@ h3 { font-size: 19px; font-weight: 600; line-height: 1.3; letter-spacing: -.012e
 /* ---- 712px and up ---- */
 @media (min-width: 712px) {
   :root { --gutter: 40px; }
-  .site-header__inner { flex-wrap: nowrap; min-height: 76px; padding-block: 0; }
-  .site-header nav { flex: 0 1 auto; }
+  .site-header__inner { min-height: 76px; }
   .nav-list { gap: 0 28px; }
-  .nav-list li:last-child { margin-left: 0; }
   .workflow { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }
   .stage { padding: 32px 32px 0 0; border-left: 0; border-top: 1px solid var(--rule-strong); }
   .stage::before { left: 0; top: -5px; }
