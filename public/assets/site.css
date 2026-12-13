@@ -125,14 +125,20 @@ h3 { font-size: 19px; font-weight: 600; line-height: 1.3; letter-spacing: -.012e
 .hero__copy .h-display { margin-bottom: 28px; }
 .hero__copy .lede { margin-bottom: 32px; }
 .hero__object { justify-self: center; width: min(100%, 380px); }
-/* A printed card: paper, an inner keyline, and the one shadow on the page */
+/* A printed card taped to the page: paper, an inner keyline, and the one shadow on the page */
 .namecard {
   position: relative; display: flex; flex-direction: column; align-items: center;
   aspect-ratio: 5 / 6; justify-content: center; padding: 40px 32px;
   background: var(--sheet); text-align: center;
-  box-shadow: 0 1px 1px rgba(40, 40, 34, .12), 0 22px 44px -26px rgba(40, 40, 34, .45);
+  border: 1px solid var(--rule);
+  /* Tight where it touches the page, then a mid and a long soft one for the lifted corner */
+  box-shadow: 0 1px 1px rgb(0 0 0 / .1), 0 10px 16px -8px rgb(0 0 0 / .28), 0 38px 48px -24px rgb(0 0 0 / .55);
   transform: rotate(1.6deg);
 }
+/* Masking tape. The outer span carries the shadow and the inner shape has the
+   torn ends, because a shadow on the clipped shape itself gets clipped. */
+.tape { position: absolute; left: 50%; top: -.95rem; z-index: 1; width: 6.75rem; height: 1.8rem; translate: -50% 0; rotate: -3deg; filter: drop-shadow(0 2px 2px rgb(0 0 0 / .25)); pointer-events: none; }
+.tape::before { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(255 255 255 / .28), transparent 45%), rgb(224 211 160 / .88); clip-path: polygon(0 0, 3% 12%, 0 25%, 3% 37%, 0 50%, 3% 62%, 0 75%, 3% 87%, 0 100%, 100% 100%, 97% 87%, 100% 75%, 97% 62%, 100% 50%, 97% 37%, 100% 25%, 97% 12%, 100% 0); }
 .namecard::before { content: ""; position: absolute; inset: 14px; border: 1px solid var(--rule); pointer-events: none; }
 .namecard__name { font: 400 clamp(44px, 5vw, 58px)/1 var(--serif); font-synthesis: none; }
 .namecard__major { margin-top: 18px; font-size: 17px; }
@@ -273,6 +279,14 @@ h3 { font-size: 19px; font-weight: 600; line-height: 1.3; letter-spacing: -.012e
 
 /* ---- Motion: opt in only ---- */
 @media (prefers-reduced-motion: no-preference) {
+  /* The card drops onto the page, then the tape goes on. assets/tape.js
+     holds both back while the card is still below the fold. */
+  .namecard { animation: card-lands 650ms cubic-bezier(.2, .8, .2, 1) backwards; }
+  .tape { animation: tape-sticks 260ms 430ms cubic-bezier(.3, 1.5, .5, 1) backwards; }
+  .namecard[data-tape="waiting"] { opacity: 0; animation: none; }
+  .namecard[data-tape="waiting"] .tape { animation: none; }
+  @keyframes card-lands { from { opacity: 0; translate: 0 2.25rem; rotate: 4.8deg; scale: 1.05; } 35% { opacity: 1; } }
+  @keyframes tape-sticks { from { opacity: 0; translate: -50% -1rem; scale: 1.45; } 55% { opacity: 1; } }
   html { scroll-behavior: smooth; }
   .btn, .partner img { transition: background-color .15s ease-out, filter .2s ease-out, opacity .2s ease-out; }
 }
