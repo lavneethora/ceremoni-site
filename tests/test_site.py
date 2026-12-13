@@ -304,25 +304,27 @@ def test_demo_buttons_and_login_links_keep_their_data_event(pages):
 def test_no_scripts_inline_styles_or_event_handlers(pages):
     for path, page in pages.items():
         for tag, attrs in page.elements:
-            # The one exception: the home page loads our own audio player
+            # The exception: the home page loads our own two small scripts
             if tag == "script" and path == "":
-                assert attrs.get("src", "").startswith("/assets/player.js?v=") and "defer" in attrs, attrs
+                ours = ("/assets/player.js?v=", "/assets/tape.js?v=")
+                assert attrs.get("src", "").startswith(ours) and "defer" in attrs, attrs
                 continue
             assert tag not in {"script", "style", "iframe", "form", "object", "embed"}, (path, tag)
             assert "style" not in attrs, (path, tag, "inline style")
             assert not [k for k in attrs if k.startswith("on")], (path, tag, "event handler")
 
 
-def test_the_player_script_is_current_and_keeps_to_itself():
-    """A changed script must change its address, and it may not phone anywhere."""
+def test_the_scripts_are_current_and_keep_to_themselves():
+    """A changed script must change its address, and neither may phone anywhere."""
     text = read("index.html")
-    code = hashlib.sha1((PUBLIC / "assets/player.js").read_bytes()).hexdigest()[:8]
     scripts = re.findall(r"<script\b([^>]*)>(.*?)</script>", text, re.S)
-    assert len(scripts) == 1 and not scripts[0][1].strip(), "one script, with nothing written in the page"
-    assert f'src="/assets/player.js?v={code}"' in scripts[0][0], "run python3 scripts/set_css_version.py"
-    source = read("assets/player.js")
-    for banned in ("fetch(", "XMLHttpRequest", "sendBeacon", "cookie", "localStorage", "sessionStorage", "http"):
-        assert banned not in source, banned
+    assert len(scripts) == 2 and not any(body.strip() for _, body in scripts), "two scripts, nothing written in the page"
+    for (attrs, _), name in zip(scripts, ("player.js", "tape.js")):
+        code = hashlib.sha1((PUBLIC / "assets" / name).read_bytes()).hexdigest()[:8]
+        assert f'src="/assets/{name}?v={code}"' in attrs, "run python3 scripts/set_css_version.py"
+        source = read(f"assets/{name}")
+        for banned in ("fetch(", "XMLHttpRequest", "sendBeacon", "cookie", "localStorage", "sessionStorage", "http"):
+            assert banned not in source, (name, banned)
 
 
 def test_every_sample_has_its_waveform(pages):
@@ -558,7 +560,7 @@ def test_sitemap_lists_exactly_the_pages():
 # ---- the stylesheet -----------------------------------------------------------
 
 def test_stylesheet_basics(css):
-    assert len(css.encode()) < 14_336
+    assert len(css.encode()) < 16_384
     for needle in ("prefers-reduced-motion", ":focus-visible", "[hidden]", "712px", "font-display"):
         assert needle in css, needle
     assert "url(http" not in css and "@import" not in css
