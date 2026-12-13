@@ -1,36 +1,30 @@
 {
   "heading": "Built for real ceremonies.",
   "intro": "Designed around how graduation ceremonies actually work.",
-  "cards": [
+  "items": [
     {
-      "icon": "audio-lines",
       "title": "Pronunciation, not guesswork",
-      "text": "Pronunciations are based on how students say their own names, rather than relying solely on how their names are spelled."
+      "text": "Based on how graduates say their own names."
     },
     {
-      "icon": "clock",
-      "title": "Record anytime",
-      "text": "Students can record their names before the ceremony or during check-in. Organizers no longer have to depend on every student submitting a recording in advance."
+      "title": "Flexible recording",
+      "text": "Before the ceremony or during check-in."
     },
     {
-      "icon": "smartphone",
       "title": "No app downloads",
-      "text": "Students record directly from their phones. No app to install and no complicated onboarding."
+      "text": "Everything works directly from a phone."
     },
     {
-      "icon": "sliders-horizontal",
       "title": "Personalized announcements",
-      "text": "Customize announcements to include each graduate's name, major and honors level, based on your ceremony's needs."
+      "text": "Names, majors and colleges."
     },
     {
-      "icon": "qr-code",
-      "title": "Seamless stage experience",
-      "text": "Simply scan a graduate's QR code name card to play their personalized announcement as they walk across the stage."
+      "title": "A simpler stage experience",
+      "text": "Scan the card and play the announcement."
     },
     {
-      "icon": "shield-check",
       "title": "Every graduate accounted for",
-      "text": "Even when a recording is unavailable, a human fallback allows the announcer to announce the graduate. Every student still receives a name card."
+      "text": "A human fallback when recordings are unavailable."
     }
   ]
 }
