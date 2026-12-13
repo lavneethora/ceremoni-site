@@ -179,6 +179,20 @@ h3 { font-size: 19px; font-weight: 600; line-height: 1.3; letter-spacing: -.012e
 .take__clip figcaption { margin-bottom: 12px; font-size: 15px; font-weight: 600; }
 .take__transcript { margin-top: 12px; font-size: 14px; color: #BDB9AC; }
 
+/* The player that assets/player.js draws in place of the browser's controls */
+.player { display: flex; align-items: center; gap: 16px; min-height: 56px; }
+.player__button { flex: none; position: relative; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: var(--ivory); color: var(--charcoal); cursor: pointer; }
+.player__button::before { content: ""; position: absolute; inset: 0; width: 14px; height: 16px; margin: auto; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); transform: translateX(2px); }
+.player.is-playing .player__button::before { width: 12px; height: 14px; clip-path: polygon(0 0, 34% 0, 34% 100%, 0 100%, 0 0, 66% 0, 100% 0, 100% 100%, 66% 100%, 66% 0); transform: none; }
+@media (hover: hover) { .player__button:hover { background: var(--stone); } }
+.player__track { flex: 1; position: relative; min-width: 0; height: 48px; }
+.player__seek { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.player__wave { display: flex; align-items: center; gap: 2px; height: 100%; }
+.player__wave span { flex: 1; min-height: 3px; border-radius: 2px; background: #5A5A4E; }
+.player__wave span.is-played { background: var(--accent); }
+.player__seek:focus-visible + .player__wave { outline: 2px solid var(--ivory); outline-offset: 4px; }
+.player__time { flex: none; font-size: 14px; color: #BDB9AC; font-variant-numeric: tabular-nums; }
+
 /* ---- Product and case study (hidden until real material exists) ---- */
 .product, .case { padding-block: 88px; }
 .product .h-section, .case .h-section { margin-bottom: 40px; }
