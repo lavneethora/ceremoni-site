@@ -1,7 +1,8 @@
 // "A name becomes a voice", above the audio samples. "ceremoni" is drawn in
-// dots. While a clip plays they spread into the sound of it, shaped by the
-// same loudness numbers the players use, then gather back into the word. Each
-// dot has its own momentum, so a moving pointer stirs them like a liquid.
+// thousands of grains. While a clip plays they spread into the sound of it,
+// shaped by the same loudness numbers the players use, then gather back into
+// the word. Each grain has its own momentum, so a moving pointer stirs them
+// like a liquid.
 (function () {
   "use strict";
 
@@ -25,6 +26,8 @@
   // The pointer is followed with a little lag, which is what makes a stroke smooth
   var pointer = { x: 0, y: 0, tx: 0, ty: 0, vx: 0, vy: 0, on: false };
   var dots = [];
+  // Share of the grains drawn. It comes down on a machine that cannot keep up
+  var share = 1, slow = 0;
 
   canvas.hidden = false;
 
@@ -43,18 +46,25 @@
     var line = height / 2 + (box.actualBoundingBoxAscent || type * 0.45) / 2;
     pen.fillText(WORD, width / 2, line, width * 0.94);
     var ink = pen.getImageData(0, 0, width, height).data;
-    var step = width < 600 ? 2 : 3;
-    var x, y;
-    dots = [];
-    for (y = 0; y < height; y += step) {
-      for (x = 0; x < width; x += step) {
-        if (ink[(y * width + x) * 4 + 3] > 128) {
-          var pick = Math.random();
-          dots.push({ x: x + (Math.random() - 0.5), y: y + (Math.random() - 0.5), side: Math.random() * 2 - 1, seed: Math.random() * 6.283,
-            lag: Math.random() * 0.3, size: step * (0.5 + Math.random() * 0.3), tone: pick < 0.7 ? 0 : pick < 0.88 ? 1 : 2,
-            ox: 0, oy: 0, vx: 0, vy: 0 });
-        }
+    var spots = [];
+    var x, y, i;
+    for (y = 0; y < height; y++) {
+      for (x = 0; x < width; x++) {
+        if (ink[(y * width + x) * 4 + 3] > 128) spots.push(x, y);
       }
+    }
+    var count = width < 600 ? 9000 : 30000;
+    var grain = width < 600 ? 0.9 : 1.15;
+    dots = [];
+    for (i = 0; i < count && spots.length; i++) {
+      var at = 2 * Math.floor(Math.random() * (spots.length / 2));
+      // A few stray grains around the edges, so the letters look poured
+      var stray = Math.random() < 0.05 ? 9 : 1.2;
+      var pick = Math.random();
+      dots.push({ x: spots[at] + (Math.random() - 0.5) * stray, y: spots[at + 1] + (Math.random() - 0.5) * stray,
+        side: Math.random() * 2 - 1, seed: Math.random() * 6.283, lag: Math.random() * 0.3, keep: Math.random(),
+        size: grain * (0.7 + Math.random() * (Math.random() < 0.03 ? 2 : 0.8)), tone: pick < 0.55 ? 0 : pick < 0.83 ? 1 : 2,
+        ox: 0, oy: 0, vx: 0, vy: 0 });
     }
     // Left to right in the word is start to end in the clip
     dots.sort(function (a, b) { return a.x - b.x; });
@@ -105,11 +115,13 @@
     var reach = width < 600 ? 80 : 130;
     var drag = Math.pow(0.93, frames);
     var streaks = [[], [], [], []];
+    var grains = [[], [], [], []];
     var i;
 
     ctx.clearRect(0, 0, width, height);
     for (i = 0; i < dots.length; i++) {
       var dot = dots[i];
+      if (dot.keep > share) continue;
       var m = smooth(spread * 1.3 - dot.lag);
       var near = now >= 0 ? Math.exp(-Math.pow((dot.u - now) * 11, 2)) : 0;
       var tall = height * 0.42 * loudness(dot.u) * (1 + near * 0.5);
@@ -151,16 +163,25 @@
       if (dot.vx * dot.vx + dot.vy * dot.vy > 2.5) {
         streaks[tone].push(x - dot.vx * 2.6, y - dot.vy * 2.6, x, y);
       } else {
-        var s = dot.size * (1 + near * 0.6);
-        ctx.fillStyle = TONES[tone];
-        ctx.globalAlpha = 0.92 - m * 0.2;
-        ctx.fillRect(x - s / 2, y - s / 2, s, s);
+        grains[tone].push(x, y, dot.size * (1 + near * 0.6));
       }
     }
+    // One fill for each tone: thirty thousand separate ones would crawl
+    ctx.globalAlpha = 0.86 - spread * 0.14;
+    grains.forEach(function (list, tone) {
+      if (!list.length) return;
+      ctx.fillStyle = TONES[tone];
+      ctx.beginPath();
+      for (var k = 0; k < list.length; k += 3) {
+        var side = list[k + 2];
+        ctx.rect(list[k] - side / 2, list[k + 1] - side / 2, side, side);
+      }
+      ctx.fill();
+    });
     // Fast dots are drawn as short streaks, all of one tone in one go
-    ctx.lineWidth = 1.3;
+    ctx.lineWidth = 1;
     ctx.lineCap = "round";
-    ctx.globalAlpha = 0.75;
+    ctx.globalAlpha = 0.65;
     streaks.forEach(function (lines, tone) {
       if (!lines.length) return;
       ctx.strokeStyle = TONES[tone];
@@ -177,6 +198,12 @@
   function tick(time) {
     var passed = last ? Math.min(time - last, 50) : 16;
     last = time;
+    // A run of slow frames means too many grains for this machine
+    slow = passed > 24 ? slow + 1 : Math.max(0, slow - 1);
+    if (slow > 30 && share > 0.3) {
+      share *= 0.75;
+      slow = 0;
+    }
     var audio = playing();
     // Ease towards the shape of whatever is playing
     var target = audio ? read(audio) : rest;
