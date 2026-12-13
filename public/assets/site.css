@@ -83,7 +83,9 @@ section[id] { scroll-margin-top: 8px; }
   font-family: var(--serif);
   font-weight: 400;
   font-synthesis: none;
-  letter-spacing: -.012em;
+  letter-spacing: -.025em;
+  /* A soft lift off the page. Headings only: small text blurs under a shadow */
+  text-shadow: 0 1px 1px rgb(40 40 34 / .12), 0 8px 22px rgb(40 40 34 / .14);
   text-wrap: balance;
 }
 .h-display { font-size: clamp(48px, 7vw, 88px); line-height: .98; }
@@ -184,7 +186,11 @@ h3 { font-size: 19px; font-weight: 600; line-height: 1.3; letter-spacing: -.012e
 /* ---- Hear (hidden until recordings exist) ---- */
 .hear { background: var(--charcoal); color: var(--ivory); padding-block: 88px; }
 .hear :focus-visible { outline-color: var(--ivory); }
+.hear .h-section, .hear .take__name { text-shadow: 0 2px 18px rgb(0 0 0 / .7); }
 .hear__lede { max-width: 52ch; margin-block: 16px 48px; color: #BDB9AC; }
+/* The sound sculpture drawn by assets/voice.js */
+.voice { display: block; width: 100%; height: 220px; margin: -16px 0 24px; touch-action: pan-y; }
+@media (min-width: 712px) { .voice { height: 250px; } }
 .take { display: grid; gap: 24px; padding-block: 32px; border-top: 1px solid #45453C; }
 .take__name { font: 400 34px/1.1 var(--serif); }
 .take__clip figcaption { margin-bottom: 12px; font-size: 15px; font-weight: 600; }
@@ -233,7 +239,7 @@ h3 { font-size: 19px; font-weight: 600; line-height: 1.3; letter-spacing: -.012e
 :where(.prose) h2 { margin: 40px 0 12px; font-size: 20px; font-weight: 600; line-height: 1.35; }
 :where(.prose) h3 { margin: 28px 0 8px; font-size: 17px; }
 .prose .h-display { margin-bottom: 20px; font-size: clamp(44px, 6vw, 68px); }
-.prose .h-section { margin: 48px 0 16px; font: 600 20px/1.35 var(--sans); letter-spacing: -.012em; }
+.prose .h-section { margin: 48px 0 16px; font: 600 20px/1.35 var(--sans); letter-spacing: -.012em; text-shadow: none; }
 :where(.prose) p, :where(.prose) ul, :where(.prose) ol { margin-bottom: 16px; }
 .prose ul, .prose ol { padding-left: 22px; }
 .prose li { margin-bottom: 6px; }
