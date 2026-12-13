@@ -15,9 +15,9 @@
 <meta property="og:image:alt" content="Ceremoni: every name deserves to be said right">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/site.css?v=e7f7c7df">
+<link rel="stylesheet" href="/assets/site.css?v=f574325f">
 <script src="/assets/player.js?v=3908af15" defer></script>
-<script src="/assets/tape.js?v=27cc3e66" defer></script>
+<script src="/assets/printer.js?v=77ea9bb5" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -47,13 +47,38 @@
       </div>
     </div>
     <figure class="hero__object">
-      <div class="namecard">
-        <span class="tape" aria-hidden="true"></span>
-        <p class="namecard__name">Lavneet Hora</p>
-        <p class="namecard__major">Computer Science<br>College of Engineering</p>
-        <p class="namecard__honors">With honors</p>
-        <img class="namecard__qr" src="/assets/img/qr.svg" width="33" height="33" alt="QR code on the card, linking to the demo page">
-      </div>
+      <p class="ticket__head" aria-hidden="true"><span class="ticket__brand">Ceremoni</span><span>Name card</span></p>
+      <svg class="ticket__stage" viewBox="70 30 420 378" width="420" height="378" role="img" aria-label="A printer printing a name card for Lavneet Hora, Computer Science, College of Engineering, with honors, with a QR code.">
+        <defs>
+          <clipPath id="tk-exit"><path d="M102 119h356v278H102z"/></clipPath>
+          <clipPath id="tk-qr"><rect data-part="reveal" x="307" y="199" width="96" height="96"/></clipPath>
+        </defs>
+        <g clip-path="url(#tk-exit)">
+          <g class="namecard" data-part="feed" transform="translate(0 19)">
+            <path class="tk-paper" d="M126 112h308v225l-7-4-7 4l-7-4-7 4l-7-4-7 4l-7-4-7 4l-7-4-7 4l-7-4-7 4l-7-4-7 4l-7-4-7 4l-7-4-7 4l-7-4-7 4l-7-4-7 4l-7-4-7 4l-7-4-7 4l-7-4-7 4l-7-4-7 4l-7-4-7 4l-7-4-7 4l-7-4-7 4l-7-4-7 4l-7-4-7 4l-7-4-7 4l-7-4-7 4z"/>
+            <text class="tk-small" x="149" y="144">NAME CARD</text>
+            <text class="tk-name" x="148" y="177">Lavneet Hora</text>
+            <rect class="tk-panel" x="149" y="190" width="262" height="114" rx="3"/>
+            <text class="tk-detail" x="161" y="220">Computer Science</text>
+            <text class="tk-detail" x="161" y="236">College of Engineering</text>
+            <text class="tk-honors" x="161" y="268">With honors</text>
+            <g clip-path="url(#tk-qr)">
+              <image href="/assets/img/qr.svg" x="307" y="199" width="96" height="96"/>
+            </g>
+            <text class="tk-small" x="149" y="324">SCAN AT THE STAGE</text>
+            <path class="tk-line" d="M380 320h29m-5-3 5 3-5 3"/>
+          </g>
+        </g>
+        <path class="tk-body" d="M82 52l17-15h362l17 15v60l-11 9H93l-11-9z"/>
+        <rect class="tk-body" x="82" y="52" width="396" height="59" rx="5"/>
+        <rect class="tk-ink" x="101" y="64" width="310" height="32" rx="3"/>
+        <circle class="tk-body" cx="445" cy="81" r="12"/>
+        <circle data-part="light" class="tk-accent" cx="445" cy="81" r="6"/>
+        <path class="tk-slot" d="M121 119h318"/>
+        <text class="tk-display" x="114" y="85"><tspan data-part="typed">Lavneet Hora</tspan><tspan data-part="cursor" class="tk-accent" opacity="0">&#9612;</tspan></text>
+        <path data-part="cut" class="tk-cut" d="M0 118h12" opacity="0"/>
+        <text data-part="status" class="tk-small" x="280" y="398" text-anchor="middle">CARD READY</text>
+      </svg>
     </figure>
   </div>
 </section>
