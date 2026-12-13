@@ -195,7 +195,7 @@ LICENCES = {"inter-latin-var.woff": FONTS / "OFL.txt",
 
 
 def all_text_files(include_licence=True):
-    files = [p for p in PUBLIC.rglob("*") if p.is_file() and p.suffix in {".html", ".css", ".svg", ".xml", ".txt"}]
+    files = [p for p in PUBLIC.rglob("*") if p.is_file() and p.suffix in {".html", ".css", ".js", ".svg", ".xml", ".txt"}]
     return files if include_licence else [p for p in files if p not in LICENCES.values()]
 
 
@@ -304,9 +304,33 @@ def test_demo_buttons_and_login_links_keep_their_data_event(pages):
 def test_no_scripts_inline_styles_or_event_handlers(pages):
     for path, page in pages.items():
         for tag, attrs in page.elements:
+            # The one exception: the home page loads our own audio player
+            if tag == "script" and path == "":
+                assert attrs.get("src", "").startswith("/assets/player.js?v=") and "defer" in attrs, attrs
+                continue
             assert tag not in {"script", "style", "iframe", "form", "object", "embed"}, (path, tag)
             assert "style" not in attrs, (path, tag, "inline style")
             assert not [k for k in attrs if k.startswith("on")], (path, tag, "event handler")
+
+
+def test_the_player_script_is_current_and_keeps_to_itself():
+    """A changed script must change its address, and it may not phone anywhere."""
+    text = read("index.html")
+    code = hashlib.sha1((PUBLIC / "assets/player.js").read_bytes()).hexdigest()[:8]
+    scripts = re.findall(r"<script\b([^>]*)>(.*?)</script>", text, re.S)
+    assert len(scripts) == 1 and not scripts[0][1].strip(), "one script, with nothing written in the page"
+    assert f'src="/assets/player.js?v={code}"' in scripts[0][0], "run python3 scripts/set_css_version.py"
+    source = read("assets/player.js")
+    for banned in ("fetch(", "XMLHttpRequest", "sendBeacon", "cookie", "localStorage", "sessionStorage", "http"):
+        assert banned not in source, banned
+
+
+def test_every_sample_has_its_waveform(pages):
+    for audio in pages[""].tags("audio"):
+        peaks = audio.get("data-peaks", "").split(",")
+        assert len(peaks) == 48 and all(p.isdigit() and 0 < int(p) <= 100 for p in peaks), audio.get("src")
+        # Shown before the browser has read the file
+        assert float(audio.get("data-duration", "0")) > 0, audio.get("src")
 
 
 ALLOWED_URLS = ("https://ceremoni.tech", "http://www.w3.org/2000/svg", "http://www.sitemaps.org/schemas/sitemap/0.9")
