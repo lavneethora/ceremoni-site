@@ -43,11 +43,13 @@
   function play() {
     var began = null;
     window.cancelAnimationFrame(frame);
+    again.classList.remove("is-ready");
     function tick(now) {
       if (began === null) began = now;
       var time = Math.min(end, now - began);
       draw(time);
       if (time < end) frame = window.requestAnimationFrame(tick);
+      else again.classList.add("is-ready");
     }
     draw(0);
     frame = window.requestAnimationFrame(tick);
