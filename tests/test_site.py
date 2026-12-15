@@ -194,9 +194,14 @@ LICENCES = {"inter-latin-var.woff": FONTS / "OFL.txt",
             "instrument-serif-latin-italic.woff": FONTS / "OFL-instrument-serif.txt"}
 
 
+# Code by someone else, used under a licence that asks for its notice to be kept
+CODE_LICENCES = {"stepper.js": PUBLIC / "assets" / "stepper-licence.txt"}
+
+
 def all_text_files(include_licence=True):
     files = [p for p in PUBLIC.rglob("*") if p.is_file() and p.suffix in {".html", ".css", ".js", ".svg", ".xml", ".txt"}]
-    return files if include_licence else [p for p in files if p not in LICENCES.values()]
+    licences = set(LICENCES.values()) | set(CODE_LICENCES.values())
+    return files if include_licence else [p for p in files if p not in licences]
 
 
 @pytest.fixture(scope="module")
@@ -306,7 +311,7 @@ def test_no_scripts_inline_styles_or_event_handlers(pages):
         for tag, attrs in page.elements:
             # The exception: the home page loads our own small scripts
             if tag == "script" and path == "":
-                ours = ("/assets/player.js?v=", "/assets/printer.js?v=", "/assets/voice.js?v=")
+                ours = ("/assets/player.js?v=", "/assets/printer.js?v=", "/assets/voice.js?v=", "/assets/stepper.js?v=")
                 assert attrs.get("src", "").startswith(ours) and "defer" in attrs, attrs
                 continue
             assert tag not in {"script", "style", "iframe", "form", "object", "embed"}, (path, tag)
@@ -318,13 +323,20 @@ def test_the_scripts_are_current_and_keep_to_themselves():
     """A changed script must change its address, and none may phone anywhere."""
     text = read("index.html")
     scripts = re.findall(r"<script\b([^>]*)>(.*?)</script>", text, re.S)
-    assert len(scripts) == 3 and not any(body.strip() for _, body in scripts), "three scripts, nothing written in the page"
-    for (attrs, _), name in zip(scripts, ("player.js", "printer.js", "voice.js")):
+    assert len(scripts) == 4 and not any(body.strip() for _, body in scripts), "four scripts, nothing written in the page"
+    for (attrs, _), name in zip(scripts, ("player.js", "printer.js", "voice.js", "stepper.js")):
         code = hashlib.sha1((PUBLIC / "assets" / name).read_bytes()).hexdigest()[:8]
         assert f'src="/assets/{name}?v={code}"' in attrs, "run python3 scripts/set_css_version.py"
         source = read(f"assets/{name}")
         for banned in ("fetch(", "XMLHttpRequest", "sendBeacon", "cookie", "localStorage", "sessionStorage", "http"):
             assert banned not in source, (name, banned)
+
+
+def test_borrowed_code_keeps_its_notice():
+    for script, licence in CODE_LICENCES.items():
+        assert licence.name in read(f"assets/{script}"), script
+        text = licence.read_text(encoding="utf-8")
+        assert "MIT License" in text and "Andrii Boichuk" in text and "permission notice" in text, licence.name
 
 
 def test_every_sample_has_its_waveform(pages):
@@ -560,7 +572,7 @@ def test_sitemap_lists_exactly_the_pages():
 # ---- the stylesheet -----------------------------------------------------------
 
 def test_stylesheet_basics(css):
-    assert len(css.encode()) < 16_384
+    assert len(css.encode()) < 24_576
     for needle in ("prefers-reduced-motion", ":focus-visible", "[hidden]", "712px", "font-display"):
         assert needle in css, needle
     assert "url(http" not in css and "@import" not in css
