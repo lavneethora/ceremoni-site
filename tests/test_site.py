@@ -20,6 +20,8 @@ import pytest
 ROOT = Path(__file__).resolve().parent.parent
 PUBLIC = ROOT / "public"
 SITE = "https://ceremoni.tech"
+# The dashboard lives on its own address, on Render. The site only links to it
+APP = "https://app.ceremoni.tech"
 
 PAGES = {
     "": "index.html",
@@ -28,7 +30,7 @@ PAGES = {
     "terms/": "terms/index.html",
 }
 # Served by the Ceremoni app, not by this folder, so they cannot resolve here.
-APP_ROUTES = {"/admin"}
+APP_ROUTES = set()
 VOID = {"img", "meta", "link", "br", "hr", "input", "source"}
 # The only places an institution may be named.
 NAMING_SECTIONS = {"partners", "case-study"}
@@ -282,8 +284,8 @@ def test_login_links_go_to_the_existing_sign_in(pages):
         logins = [(a, t) for a, t in page.links if a.get("data-event") == "login"]
         assert logins, f"{path!r} has no Log in link"
         for attrs, text in logins:
-            assert attrs["href"] == "/admin" and text == "Log in"
-        assert not [a for a, t in page.links if a.get("href", "").startswith("/admin/")], "deep links into the dashboard"
+            assert attrs["href"] == f"{APP}/admin" and text == "Log in"
+        assert not [a for a, t in page.links if a.get("href", "").startswith(f"{APP}/admin/")], "deep links into the dashboard"
 
 
 def test_demo_links_point_at_the_demo_page(pages):
@@ -298,7 +300,7 @@ def test_demo_buttons_and_login_links_keep_their_data_event(pages):
         for attrs, text in page.links:
             if attrs.get("href") == "/demo/" and "btn" in attrs.get("class", "").split():
                 assert attrs.get("data-event") == "demo-cta", (path, text)
-            if attrs.get("href") == "/admin":
+            if attrs.get("href") == f"{APP}/admin":
                 assert attrs.get("data-event") == "login", (path, text)
     for path in ("", "demo/", "privacy/", "terms/"):
         assert [a for a, _ in pages[path].links if a.get("data-event") == "demo-cta"], f"{path!r} has no demo link"
@@ -347,7 +349,7 @@ def test_every_sample_has_its_waveform(pages):
         assert float(audio.get("data-duration", "0")) > 0, audio.get("src")
 
 
-ALLOWED_URLS = ("https://ceremoni.tech", "http://www.w3.org/2000/svg", "http://www.sitemaps.org/schemas/sitemap/0.9")
+ALLOWED_URLS = ("https://ceremoni.tech", "https://app.ceremoni.tech", "http://www.w3.org/2000/svg", "http://www.sitemaps.org/schemas/sitemap/0.9")
 
 
 def test_no_third_party_urls_in_any_file():
@@ -362,7 +364,7 @@ def test_only_the_site_owns_absolute_urls_in_html(pages):
     for path, page in pages.items():
         for attrs, _ in page.links:
             href = attrs.get("href", "")
-            assert not href.startswith(("http:", "https:", "//")) or href.startswith(SITE), (path, href)
+            assert not href.startswith(("http:", "https:", "//")) or href.startswith((SITE, APP)), (path, href)
 
 
 def test_no_em_dash_anywhere():
@@ -404,7 +406,7 @@ def test_every_internal_link_and_asset_resolves(pages):
         refs = [a.get("href") for a in page.tags("a")] + [a.get("href") for a in page.tags("link") if a.get("rel") != "canonical"]
         refs += [a.get("src") for a in page.tags("img")]
         for ref in filter(None, refs):
-            if ref.startswith(("mailto:", SITE, "https://ceremoni.tech")):
+            if ref.startswith(("mailto:", SITE, APP)):
                 continue
             if ref.startswith("#"):
                 assert ref[1:] in page.ids(), (path, ref)
