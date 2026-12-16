@@ -485,7 +485,7 @@ def test_sample_audio_is_hidden_until_it_exists_and_always_has_a_transcript(page
         for audio in home.inside("hear", "audio") + home.inside("hear", "source"):
             assert _is_sample(audio.get("src", "")), f"#hear is shown without {audio.get('src')!r} in samples/"
     listed = {Path(a["src"]).name for a in audios}
-    on_disk = {p.name for p in (PUBLIC / "assets/samples").glob("*") if p.is_file() and p.name != ".gitkeep"}
+    on_disk = {p.name for p in (PUBLIC / "assets/samples").glob("*") if p.is_file() and p.name != ".DS_Store"}
     assert on_disk <= listed, f"unlisted files in samples/: {on_disk - listed}"
 
 
