@@ -191,7 +191,9 @@ def parse(rel):
 
 
 FONTS = PUBLIC / "assets" / "fonts"
-LICENCES = {"inter-latin-var.woff": FONTS / "OFL.txt",
+LICENCES = {"instrument-sans-latin-var.woff2": FONTS / "OFL-instrument-sans.txt",
+            "gelasio-latin-bold.woff2": FONTS / "OFL-gelasio.txt",
+            "dejavu-mono-latin-regular.woff": FONTS / "LICENSE-dejavu.txt",
             "instrument-serif-latin-regular.woff": FONTS / "OFL-instrument-serif.txt",
             "instrument-serif-latin-italic.woff": FONTS / "OFL-instrument-serif.txt"}
 
@@ -613,11 +615,25 @@ def test_no_placeholder_left_for_the_owner():
             assert token not in text, f"{path.relative_to(ROOT)} still has {token}"
 
 
+# Licences that allow the font file to be committed and served
+FREE_FONT_MARKS = ("SIL OPEN FONT LICENSE", "Bitstream Vera Fonts Copyright")
+
+# Fontshare fonts may be self-hosted on the site but not redistributed, so their files are git-ignored
+# and live only on the machine that deploys. A fresh clone falls back to the next font in the stack.
+LOCAL_ONLY_FONTS = {"Array-Semibold.woff2", "Switzer-Variable.woff2"}
+
+
 def test_the_fonts_are_self_hosted_small_and_licensed(css):
-    assert {f.name for f in FONTS.glob("*.woff*")} == set(LICENCES), "a font without a licence listed here"
+    shipped = {f.name for f in FONTS.glob("*.woff*")} - LOCAL_ONLY_FONTS
+    assert shipped == set(LICENCES), "a font without a licence listed here"
+    for name in LOCAL_ONLY_FONTS:
+        assert f"/assets/fonts/{name}" in css, "@font-face must point at the local file"
+        if (FONTS / name).exists():
+            assert (FONTS / name).stat().st_size < 100_000, name
     for name, licence in LICENCES.items():
         assert (FONTS / name).stat().st_size < 100_000, name
-        assert "SIL OPEN FONT LICENSE" in licence.read_text(encoding="utf-8"), name
+        text = licence.read_text(encoding="utf-8")
+        assert any(mark in text for mark in FREE_FONT_MARKS), name
         assert f"/assets/fonts/{name}" in css, "@font-face must point at the shipped file"
     assert "fonts.googleapis" not in css
 

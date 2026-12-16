@@ -1,15 +1,44 @@
 /* Ceremoni marketing site. Hand written, mobile first. Breakpoints: 712px, 960px. */
 
 /* ---- Fonts ---- */
+
 @font-face {
-  font-family: "Inter";
+  font-family: "DejaVu Mono Web";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/fonts/dejavu-mono-latin-regular.woff") format("woff");
+  unicode-range: U+0020-007E, U+00A0-00FF, U+2013, U+2018-201D, U+2022, U+2026, U+2122, U+2192, U+258C;
+}
+@font-face {
+  font-family: "Gelasio Web";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/assets/fonts/gelasio-latin-bold.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Instrument Sans";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/assets/fonts/instrument-sans-latin-var.woff2") format("woff2");
+  unicode-range: U+0020-007E, U+00A0-00FF, U+2013, U+2018-201D, U+2022, U+2026, U+2122, U+2192;
+}
+@font-face {
+  font-family: "Switzer";
   font-style: normal;
   font-weight: 100 900;
   font-display: swap;
-  src: url("/assets/fonts/inter-latin-var.woff") format("woff");
-  unicode-range: U+0020-007E, U+00A0-00FF, U+2013, U+2018-201D, U+2022, U+2026, U+2122, U+2192;
+  src: url("/assets/fonts/Switzer-Variable.woff2") format("woff2");
 }
-
+@font-face {
+  font-family: "Array";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/assets/fonts/Array-Semibold.woff2") format("woff2");
+}
 @font-face {
   font-family: "Instrument Serif Web";
   font-style: normal;
@@ -39,8 +68,10 @@
   --rule-strong: #A9A392;
   --charcoal: #22221D;
   --serif: "Instrument Serif Web", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-  --mono: ui-monospace, "SF Mono", Menlo, "Courier New", monospace;
-  --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: "DejaVu Mono Web", Menlo, "Courier New", monospace;
+  --sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --ui: "Switzer", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --logo: "Array", var(--ui);
   --gutter: 24px;
 }
 
@@ -97,11 +128,11 @@ h3 { font-size: 19px; font-weight: 600; line-height: 1.3; letter-spacing: -.012e
 .updated { margin-bottom: 32px; font-size: 14px; color: var(--muted); }
 
 /* ---- Header ---- */
-.site-header { border-bottom: 1px solid var(--rule); }
+.site-header { --sans: var(--ui); font-family: var(--ui); border-bottom: 1px solid var(--rule); }
 .site-header__inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; }
 .brand {
   display: inline-flex; align-items: center; min-height: 44px;
-  font-size: 22px; font-weight: 600; letter-spacing: -.04em; line-height: 1;
+  font: 600 22px/1 var(--logo);
   text-decoration: none; text-transform: lowercase;
 }
 .nav-list { display: flex; align-items: center; gap: 0 16px; padding: 0; list-style: none; }
@@ -115,8 +146,8 @@ h3 { font-size: 19px; font-weight: 600; line-height: 1.3; letter-spacing: -.012e
   min-height: 46px; padding: 0 22px; border: 1px solid var(--ink); border-radius: 6px;
   font: 500 16px/1 var(--sans); text-decoration: none; white-space: nowrap; cursor: pointer;
 }
-.btn--primary { background: var(--ink); color: var(--ivory); }
-.btn--primary:hover { background: #000; border-color: #000; }
+.btn--primary { background: var(--accent); border-color: var(--accent); color: var(--ivory); }
+.btn--primary:hover { background: #9C3F28; border-color: #9C3F28; }
 .btn--small { min-height: 44px; padding: 0 16px; font-size: 15px; }
 .textlink { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; text-decoration-color: var(--accent); }
 .textlink:hover { text-decoration-thickness: 2px; }
@@ -138,7 +169,7 @@ h3 { font-size: 19px; font-weight: 600; line-height: 1.3; letter-spacing: -.012e
 .tk-slot { fill: none; stroke: var(--ink); stroke-width: 4; }
 .tk-line { fill: none; stroke: var(--ink); }
 .tk-cut { fill: none; stroke: var(--accent); stroke-width: 3; }
-.tk-name { font: 700 27px Georgia, "Times New Roman", serif; letter-spacing: -1px; }
+.tk-name { font: 700 27px "Gelasio Web", Georgia, "Times New Roman", serif; letter-spacing: -1px; }
 .tk-honors { fill: var(--accent); font: italic 400 19px var(--serif); }
 .tk-detail { font-size: 10px; }
 .tk-panel { fill: none; stroke: var(--rule-strong); }
@@ -155,10 +186,10 @@ h3 { font-size: 19px; font-weight: 600; line-height: 1.3; letter-spacing: -.012e
 @media (hover: hover) { .ticket__again:hover { background: rgb(183 77 50 / .18); } }
 
 /* ---- Partner line, part of the hero ---- */
-.partners__inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 8px 40px; border-block: 1px solid var(--rule); padding-block: 14px; }
+.partners__inner { display: flex; flex-direction: column; align-items: center; gap: 14px; border-block: 1px solid var(--rule); padding-block: 22px 26px; text-align: center; }
 .partners__label { font-size: 15px; color: var(--muted); }
 .partners .wrap { max-width: 1160px; width: calc(100% - 2 * var(--gutter)); padding-inline: 0; }
-.partner-list { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 40px; padding: 0; list-style: none; }
+.partner-list { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 16px 40px; padding: 0; list-style: none; }
 .partner { display: flex; align-items: center; }
 .partner img { width: auto; height: 96px; filter: grayscale(1); opacity: .75; }
 @media (hover: hover) { .partner:hover img { filter: none; opacity: 1; } }
@@ -176,8 +207,8 @@ h3 { font-size: 19px; font-weight: 600; line-height: 1.3; letter-spacing: -.012e
 .workflow { display: grid; gap: 48px; padding: 0; list-style: none; }
 .stage { position: relative; display: flex; flex-direction: column; gap: 24px; padding-left: 32px; border-left: 1px solid var(--rule-strong); }
 .stage::before { content: ""; position: absolute; left: -5px; top: 6px; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
-.stage__num { margin-bottom: 8px; font: 400 15px/1.4 var(--sans); color: var(--muted); font-variant-numeric: tabular-nums; }
-.stage__title { margin-bottom: 8px; }
+.stage__num { margin-bottom: 8px; font: 400 20px/1.3 var(--serif); color: var(--muted); font-variant-numeric: tabular-nums; }
+.stage__title { margin-bottom: 8px; font: 400 28px/1.15 var(--serif); }
 .stage__text { max-width: 34ch; color: var(--muted); }
 .nowrap { white-space: nowrap; }
 .stage__note { margin-top: 14px; font-size: 14px; color: var(--muted); }
@@ -227,13 +258,13 @@ h3 { font-size: 19px; font-weight: 600; line-height: 1.3; letter-spacing: -.012e
 .steps__goo .steps__past.is-past { opacity: 1; }
 .steps__neck { top: 50px; height: 0; translate: 0 -50%; }
 .steps__blob { top: 32px; height: 36px; }
-.steps__dot { position: absolute; top: 14px; width: 24px; height: 24px; margin-left: -12px; padding: 0; border: 1px solid var(--rule-strong); border-radius: 50%; background: var(--sheet); color: var(--muted); font: 12px/1 var(--mono); cursor: pointer; }
+.steps__dot { position: absolute; top: 14px; width: 24px; height: 24px; margin-left: -12px; padding: 0; border: 1px solid var(--rule-strong); border-radius: 50%; background: var(--sheet); color: var(--muted); font: 16px/1 var(--serif); cursor: pointer; }
 .steps__dot::after { content: ""; position: absolute; inset: -11px; }
 .steps__dot.is-past { border-color: transparent; background: transparent; color: var(--ivory); }
 .steps__dot.is-covered { opacity: 0; }
 .steps__pill { position: absolute; top: 8px; left: 0; height: 36px; overflow: hidden; color: var(--ivory); white-space: nowrap; pointer-events: none; }
-.steps__num { position: absolute; top: 6px; left: 0; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--accent); font: 12px/1 var(--mono); }
-.steps__name { position: absolute; top: 6px; left: 0; font: 500 15px/24px var(--sans); }
+.steps__num { position: absolute; top: 6px; left: 0; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--accent); font: 16px/1 var(--serif); }
+.steps__name { position: absolute; top: 6px; left: 0; font: 400 20px/24px var(--serif); }
 
 /* ---- Hear (hidden until recordings exist) ---- */
 .hear { background: var(--charcoal); color: var(--ivory); padding-block: 88px; }
@@ -245,7 +276,7 @@ h3 { font-size: 19px; font-weight: 600; line-height: 1.3; letter-spacing: -.012e
 @media (min-width: 712px) { .voice { height: 250px; } }
 .take { display: grid; gap: 24px; padding-block: 32px; border-top: 1px solid #45453C; }
 .take__name { font: 400 34px/1.1 var(--serif); }
-.take__clip figcaption { margin-bottom: 12px; font-size: 15px; font-weight: 600; }
+.take__clip figcaption { margin-bottom: 12px; font: 400 22px/1.2 var(--serif); }
 .take__transcript { margin-top: 12px; font-size: 14px; color: #BDB9AC; }
 
 /* The player that assets/player.js draws in place of the browser's controls */
@@ -273,10 +304,10 @@ h3 { font-size: 19px; font-weight: 600; line-height: 1.3; letter-spacing: -.012e
 .why__grid { display: grid; gap: 40px; }
 .why__lede { max-width: 32ch; margin-top: 20px; color: var(--muted); }
 .index { padding: 0; list-style: none; }
-.index__item { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 4px 12px; padding-block: 28px; border-top: 1px solid var(--rule); }
+.index__item { display: grid; grid-template-columns: 48px minmax(0, 1fr); align-items: center; gap: 4px 12px; padding-block: 28px; border-top: 1px solid var(--rule); }
 .index__item:last-child { border-bottom: 1px solid var(--rule); }
-.index__num { grid-row: span 2; font: 400 26px/1 var(--serif); color: var(--accent); font-variant-numeric: tabular-nums; }
-.index__title { align-self: center; }
+.index__num { grid-row: span 2; margin-bottom: 1px; font: 400 26px/1 var(--serif); color: var(--accent); font-variant-numeric: tabular-nums; }
+.index__title { font: 400 26px/1.15 var(--serif); }
 .index__text { color: var(--muted); }
 
 /* ---- Closing ---- */
@@ -347,6 +378,7 @@ h3 { font-size: 19px; font-weight: 600; line-height: 1.3; letter-spacing: -.012e
 /* ---- 712px and up ---- */
 @media (min-width: 712px) {
   :root { --gutter: 40px; }
+  .site-header .brand { font-size: 24px; }
   .site-header__inner { min-height: 76px; }
   .nav-list { gap: 0 28px; }
   .workflow { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }

@@ -3,3 +3,7 @@ __pycache__/
 .pytest_cache/
 .claude/
 .netlify/
+
+# Fontshare font files: licensed for self-hosting on the site only, so they stay out of the public repository
+public/assets/fonts/Switzer-*
+public/assets/fonts/Array-*
