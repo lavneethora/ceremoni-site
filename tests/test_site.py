@@ -374,6 +374,12 @@ def test_no_em_dash_anywhere():
 
 CLAIMS = re.compile(r"\b(accurate|accurately|guarantee[sd]?|perfect|perfectly|100%|ai-powered|revolutionary)\b", re.I)
 COMPLIANCE = re.compile(r"\b(ferpa|gdpr|ccpa|soc ?2|hipaa|iso ?27001)\b", re.I)
+APPROVED_FERPA_SENTENCES = (
+    "Ceremoni is committed to protecting student education records and supporting educational institutions in meeting their "
+    "obligations under the Family Educational Rights and Privacy Act (FERPA), 20 U.S.C. \u00a7 1232g and 34 CFR Part 99.",
+    "Ceremoni personnel responsible for handling student information receive FERPA training and are expected to maintain "
+    "the confidentiality and security of student records.",
+)
 INSTITUTIONS = re.compile(r"(texas tech|\bttu\b|lubbock|honors college|red raider)", re.I)
 
 
@@ -387,6 +393,12 @@ def test_marketing_copy_makes_no_unverified_claims(pages, path):
 def test_no_compliance_claims_and_no_institution_named(pages):
     for path, page in pages.items():
         text = " ".join(page.visible) + " " + (page.meta("name", "description") or "")
+        if path == "privacy/":
+            # The privacy policy may name the student records law in these two sentences and nowhere else.
+            # Any other mention, or a reworded sentence, fails until this list is changed on purpose.
+            for sentence in APPROVED_FERPA_SENTENCES:
+                assert sentence in text, "an approved FERPA sentence on the privacy page was changed"
+                text = text.replace(sentence, "")
         assert not COMPLIANCE.search(text), (path, COMPLIANCE.search(text).group(0))
         # Only the partner band and the case study may name an institution.
         outside = " ".join(page.outside_named) + " " + (page.meta("name", "description") or "")
